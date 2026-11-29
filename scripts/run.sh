@@ -17,7 +17,7 @@ run_cmd() {
     local build_cmd=("$@")
     cmd=$(printf "%q\t" "${build_cmd[@]}")
     echo "Running: $cmd"
-    su "$PODMAN_USER" -c "$cmd"
+    sudo -u "$PODMAN_USER" -H -- bash -c "$cmd"
 }
 
 ### LOGIN
