@@ -25,3 +25,7 @@
 ### v1.4.0
 
 - Make docker socket configurable
+
+### v1.5.0
+
+- Add an optional `image` input to configure the container image used to run Podman.

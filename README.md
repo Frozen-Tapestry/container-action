@@ -6,6 +6,7 @@ This repository provides a GitHub Action to build and push container images usin
 
 - **Build and Push:** Build container images and optionally push them to a container registry.
 - **Flexible Configuration:** Support for build arguments, labels, tags, and security options.
+- **Configurable Podman Image:** Use the default Podman image or select a compatible image and version.
 - **CI/CD Ready:** Designed for GitHub Actions workflows.
 - **Shared Storage Support:** Compatible with shared storage on self-hosted runners for caching.
 
@@ -46,8 +47,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Use Podman Build and Push Action
-        uses: Frozen-Tapestry/container-action@v1
+        uses: Frozen-Tapestry/container-action@v1.5.0
         with:
+          image: quay.io/podman/stable:latest # Optional; this is the default.
           login_registry: ghcr.io
           login_username: ${{ secrets.REGISTRY_USERNAME }}
           login_password: ${{ secrets.REGISTRY_PASSWORD }}
@@ -64,6 +66,7 @@ jobs:
 
 | Input            | Description                                                                                                | Required | Default                |
 |------------------|------------------------------------------------------------------------------------------------------------|----------|------------------------|
+| `image`          | Container image used to run Podman.                                                                         | No       | `quay.io/podman/stable:latest` |
 | `login_registry` | Container registry to push to (e.g., `quay.io`). If not set, the image is only built locally.              | No       |                        |
 | `login_username` | Registry username.                                                                                         | No       |                        |
 | `login_password` | Registry password (GitHub secret recommended).                                                             | No       |                        |
@@ -77,6 +80,8 @@ jobs:
 | `security`       | Security flags used for an intermediate container. Newline-separated.                                      | No       | `--network=host`       |
 | `mount_ws`       | Mount workspace. Can be true/false or path to directory. If true, mounts workspace as a working directory. | No       | `true`                 |
 | `socket`         | Docker socket path.                                                                                        | No       | `/var/run/docker.sock` |
+
+The `image` input selects the container that runs Podman. You can specify a compatible image tag or digest to pin its version. Custom images must include Podman, Bash, `sudo`, and a `podman` user with home directory `/home/podman`, and support the authentication and storage paths used by `scripts/run.sh`.
 
 ## Development
 

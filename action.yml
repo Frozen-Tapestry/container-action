@@ -5,6 +5,10 @@ branding:
   icon: 'package'
 
 inputs:
+  image:
+    description: Container image used to run Podman. Must provide Bash, sudo, and the podman user expected by scripts/run.sh.
+    required: false
+    default: 'quay.io/podman/stable:latest'
   login_registry:
     description: Container registry to push to (e.g. quay.io). If not set, image is only built locally.
     required: false
@@ -63,7 +67,7 @@ runs:
     - name: Run container steps
       uses: frozen-tapestry/docker-run-action@v6
       with:
-        image: quay.io/podman/stable:latest
+        image: ${{ inputs.image }}
         mount_ws: ${{ inputs.mount_ws }}
         socket: ${{ inputs.socket }}
         options: |
